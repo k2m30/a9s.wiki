@@ -1,0 +1,70 @@
+# Key Bindings
+
+## Navigation
+
+| Key | Action |
+|-----|--------|
+| `j` / `Down` | Move down |
+| `k` / `Up` | Move up |
+| `g` | Go to top |
+| `G` | Go to bottom |
+| `Enter` | Open / select |
+| `Esc` | Back / close |
+| `h` / `Left` | Scroll left |
+| `l` / `Right` | Scroll right |
+| `PgUp` / `Ctrl+U` | Page up |
+| `PgDn` / `Ctrl+D` | Page down |
+
+## Actions
+
+| Key | Action |
+|-----|--------|
+| `d` | Detail view |
+| `y` | YAML view |
+| `x` | Reveal (expand) |
+| `c` | Copy resource ID to clipboard |
+| `i` | IAM identity view |
+| `/` | Filter |
+| `:` | Command mode |
+| `?` | Help |
+| `Ctrl+R` | Refresh |
+| `e` | Open Service Events (ECS Services) |
+| `L` | Open Container Logs (ECS Services) |
+| `M` | Load more (paginated lists, also in demo mode) |
+| `R` | Open Stack Resources (CFN Stacks) |
+| `s` | Open source view (reserved for future child views) |
+| `w` | Toggle line wrap (in YAML, detail, and reveal views) |
+| `Tab` | Autocomplete (in command mode) / Switch focus (in detail view with related panel) |
+
+## Related Resources (Detail View)
+
+| Key | Action |
+|-----|--------|
+| `r` | Toggle related resources panel |
+| `Tab` | Switch focus between detail content and related panel |
+| `Enter` | Navigate to related resource (on navigable field or panel row) |
+
+## Search (Detail and YAML Views)
+
+| Key | Action |
+|-----|--------|
+| `/` | Start search |
+| `n` | Next match |
+| `N` | Previous match |
+| `Enter` | Confirm search (keep highlights) |
+| `Esc` | Clear search |
+
+## Sorting
+
+| Key | Action |
+|-----|--------|
+| `N` | Sort by name |
+| `I` | Sort by ID |
+| `A` | Sort by date |
+
+## General
+
+| Key | Action |
+|-----|--------|
+| `q` | Quit |
+| `Ctrl+C` | Force quit |
