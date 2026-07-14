@@ -213,6 +213,15 @@ Save this as `a9s-policy.json`:
         "ce:GetDimensionValues"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "AirflowReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "airflow:ListEnvironments",
+        "airflow:GetEnvironment"
+      ],
+      "Resource": "*"
     }
   ]
 }
