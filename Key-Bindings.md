@@ -24,6 +24,8 @@
 | `J` | JSON view |
 | `x` | Reveal (expand) |
 | `c` | Copy resource ID to clipboard |
+| `o` | Open the selected resource in the AWS console (browser; honors `BROWSER` — see [Environment Variables](Environment-Variables)). Demo mode shows a notice instead |
+| `O` | Copy the AWS console URL to clipboard |
 | `i` | IAM identity view |
 | `/` | Filter |
 | `Ctrl+Z` | Show only attention-worthy rows (hide dim/routine) |
