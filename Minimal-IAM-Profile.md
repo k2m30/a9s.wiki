@@ -76,8 +76,8 @@ Save this as `a9s-policy.json`:
       "Sid": "StorageDatabaseReadOnly",
       "Effect": "Allow",
       "Action": [
-        "s3:ListBuckets",
-        "s3:ListObjectsV2",
+        "s3:ListAllMyBuckets",
+        "s3:ListBucket",
         "s3:GetBucketLocation",
         "s3:GetBucketNotificationConfiguration",
         "rds:DescribeDBInstances",
@@ -188,6 +188,7 @@ Save this as `a9s-policy.json`:
       "Sid": "CICDDataReadOnly",
       "Effect": "Allow",
       "Action": [
+        "cloudformation:ListStacks",
         "cloudformation:DescribeStacks",
         "cloudformation:DescribeStackEvents",
         "cloudformation:ListStackResources",
@@ -373,7 +374,7 @@ Then add the role ARN output to `~/.aws/config` as shown in Step 5 above.
 
 **"AccessDenied" on a specific resource type** — that resource type uses an API action not in the policy. Check `internal/aws/interfaces.go` for the relevant interface and add the missing action.
 
-**"AccessDenied" when browsing S3 objects** — `s3:ListObjectsV2` requires a resource ARN; the policy grants it on `*` which should work for the bucket-level call. If you scope S3 actions to specific bucket ARNs, add the bucket to the resource list.
+**"AccessDenied" when browsing S3 objects** — the IAM action behind the ListObjectsV2 API call is `s3:ListBucket`, not `s3:ListObjectsV2`, and the one behind ListBuckets is `s3:ListAllMyBuckets`. Both are granted on `*` above. If you scope S3 actions to specific bucket ARNs, add the bucket to the resource list.
 
 **Role assumption fails** — verify your `source_profile` has `sts:AssumeRole` permission for the `a9s-readonly` role ARN.
 
