@@ -45,7 +45,10 @@ Save this as `a9s-policy.json`:
         "ec2:DescribeVpcPeeringConnections",
         "autoscaling:DescribeAutoScalingGroups",
         "autoscaling:DescribeScalingActivities",
-        "elasticbeanstalk:DescribeEnvironments"
+        "elasticbeanstalk:DescribeEnvironments",
+        "ec2:DescribeInstanceAttribute",
+        "ec2:DescribeInstanceStatus",
+        "ec2:DescribeVolumeStatus"
       ],
       "Resource": "*"
     },
@@ -91,7 +94,15 @@ Save this as `a9s-policy.json`:
         "redshift:DescribeClusters",
         "es:ListDomainNames",
         "es:DescribeDomains",
-        "elasticfilesystem:DescribeFileSystems"
+        "elasticfilesystem:DescribeFileSystems",
+        "s3:GetBucketPublicAccessBlock",
+        "dynamodb:GetResourcePolicy",
+        "elasticache:DescribeReplicationGroups",
+        "elasticfilesystem:DescribeBackupPolicy",
+        "elasticfilesystem:DescribeFileSystemPolicy",
+        "elasticfilesystem:DescribeMountTargets",
+        "rds:DescribeDBSnapshotAttributes",
+        "rds:DescribePendingMaintenanceActions"
       ],
       "Resource": "*"
     },
@@ -105,7 +116,8 @@ Save this as `a9s-policy.json`:
         "ssm:GetParameter",
         "kms:ListKeys",
         "kms:DescribeKey",
-        "kms:ListAliases"
+        "kms:ListAliases",
+        "secretsmanager:GetResourcePolicy"
       ],
       "Resource": "*"
     },
@@ -121,7 +133,9 @@ Save this as `a9s-policy.json`:
         "route53:ListHostedZones",
         "route53:ListResourceRecordSets",
         "cloudfront:ListDistributions",
-        "acm:ListCertificates"
+        "acm:ListCertificates",
+        "elasticloadbalancing:DescribeLoadBalancerAttributes",
+        "route53:GetHostedZone"
       ],
       "Resource": "*"
     },
@@ -131,7 +145,10 @@ Save this as `a9s-policy.json`:
       "Action": [
         "apigateway:GET"
       ],
-      "Resource": "arn:aws:apigateway:*::/apis*"
+      "Resource": [
+        "arn:aws:apigateway:*::/apis*",
+        "arn:aws:apigateway:*::/restapis*"
+      ]
     },
     {
       "Sid": "MonitoringReadOnly",
@@ -203,7 +220,9 @@ Save this as `a9s-policy.json`:
         "glue:GetJobRuns",
         "athena:ListWorkGroups",
         "backup:ListBackupPlans",
-        "ses:ListEmailIdentities"
+        "ses:ListEmailIdentities",
+        "backup:ListBackupJobs",
+        "ses:GetAccount"
       ],
       "Resource": "*"
     },
